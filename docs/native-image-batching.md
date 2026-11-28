@@ -49,3 +49,6 @@ real GPU batch logging and checksum-verified uploads for synthetic requesters.
 The engine's [request batching design](https://docs.vllm.ai/projects/vllm-omni/en/latest/design/feature/diffusion_continuous_batching/)
 describes compatibility constraints. This integration uses request waves, not the
 experimental step-level continuous scheduler.
+
+Switching to video or editing unloads the image model. Its next warm-up can take
+about ten minutes again. Owned exclusive models are unloaded before image loading.

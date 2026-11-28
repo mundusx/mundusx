@@ -10,6 +10,12 @@ impl Renderer {
         let native=crate::qwen_batch::selected(home);
         if native && !crate::qwen_batch::qualified(home,config::load_config().map_err(|e|e.to_string())?.ok_or("Missing config")?.contribution_percent){return Err("Native Qwen renderer is not qualified for this memory cap".into())}
         let script = if native {crate::qwen_batch::prepare(home)?}else{home.join("media/shared_renderer.py")};
+        // Exclusive video/edit jobs may retain their managed Comfy model.
+        // Release that owned renderer before allocating the BF16 image model.
+        if native {
+            let cfg=config::load_config().map_err(|e|e.to_string())?.ok_or("Missing config")?;
+            media_runtime::run_profile(home,cfg.contribution_percent,None,"stop",false,&[])?;
+        }
         if !native {fs::write(&script, include_str!("../../../workers/media/shared_renderer.py")).map_err(|e| e.to_string())?;}
         let mut command=Command::new("python3");command.arg("-u").arg(script);
         if native {let cfg=config::load_config().map_err(|e|e.to_string())?.ok_or("Missing config")?;
