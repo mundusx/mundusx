@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -63,15 +64,21 @@ def upload_file(file, ticket_path, server, managed_copy=None):
                 not auth['token'] or any(not 0x21 <= ord(c) <= 0x7e for c in auth['token'])):
             raise ValueError('Private gateway authentication does not match this upload')
         request.add_header('Coder-Session-Token', auth['token'])
-    try:
-        with urllib.request.build_opener(NoRedirect).open(request, timeout=120) as response:
-            result = response.read(16 * 1024 + 1)
-            if len(result) > 16 * 1024: raise ValueError('Upload receipt is too large')
-            receipt = json.loads(result)
-    except urllib.error.HTTPError as error:
-        raise ValueError(f'Image upload rejected (HTTP {error.code}); local image preserved') from None
-    except (urllib.error.URLError, TimeoutError, OSError):
-        raise ValueError('Image upload connection failed; local image preserved; retry with the same ticket') from None
+    for attempt in range(4):
+        try:
+            with urllib.request.build_opener(NoRedirect).open(request, timeout=120) as response:
+                result = response.read(16 * 1024 + 1)
+                if len(result) > 16 * 1024: raise ValueError('Upload receipt is too large')
+                receipt = json.loads(result)
+            break
+        except urllib.error.HTTPError as error:
+            if error.code in (429, 502, 503, 504) and attempt < 3:
+                error.close()
+                time.sleep(2**attempt)
+                continue
+            raise ValueError(f'Image upload rejected (HTTP {error.code}); local image preserved') from None
+        except (urllib.error.URLError, TimeoutError, OSError):
+            raise ValueError('Image upload connection failed; local image preserved; retry with the same ticket') from None
     if (receipt.get('artifact_id') != identity or receipt.get('status') != 'ready' or
             receipt.get('sha256') != digest or receipt.get('byte_size') != len(data)):
         raise ValueError('Invalid upload receipt; local image preserved')

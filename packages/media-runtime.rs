@@ -248,6 +248,11 @@ pub fn verified_profiles(home: &Path, endpoint: Option<&str>, cap: u8) -> Vec<St
             }
         }
     }
+    if crate::qwen_batch::selected(home) {
+        let standard=serde_json::from_str::<Value>(PROFILE).unwrap()["id"].as_str().unwrap().to_string();
+        profiles.retain(|p|p!=&standard);
+        if crate::qwen_batch::ready(home,cap){profiles.push(crate::qwen_batch::ID.into());}
+    }
     profiles
 }
 
@@ -319,4 +324,9 @@ mod tests {
         );
         fs::remove_dir_all(&home).unwrap();
     }
+}
+
+pub fn profile_operation(id:&str)->crate::contribution_contract::Operation{
+ use crate::contribution_contract::Operation::*;
+ if id.starts_with("qwen-image-edit-"){ImageEdit}else if id.starts_with("qwen-"){TextToImage}else if id.starts_with("wan22-i2v-"){ImageToVideo}else{TextToVideo}
 }

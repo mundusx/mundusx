@@ -27,6 +27,18 @@ class UploadTests(unittest.TestCase):
 
     def save(self): self.ticket_file.write_text(json.dumps({'upload_ticket':self.ticket}))
 
+    def test_busy_upload_retries_the_same_scoped_ticket_before_cleanup(self):
+        self.save()
+        calls=[]
+        class Opener:
+            def open(inner,request,timeout):
+                calls.append(request)
+                if len(calls)==1:raise urllib.error.HTTPError(request.full_url,429,'busy',{},None)
+                return io.BytesIO(json.dumps(self.receipt).encode())
+        with patch.object(upload.urllib.request,'build_opener',return_value=Opener()),patch.object(upload.time,'sleep'):
+            result=upload.upload_file(self.file,self.ticket_file,'https://images.example')
+        self.assertEqual(len(calls),2);self.assertIs(calls[0],calls[1]);self.assertTrue(result['local_image_deleted'])
+
     def test_upload_sends_scoped_token_then_permanently_deletes_local_image(self):
         self.save()
         class Opener:

@@ -1,3 +1,7 @@
+#[path = "../../../packages/media-scratch.rs"]
+mod media_scratch;
+#[path = "../../../packages/qwen-batch-runtime.rs"]
+mod qwen_batch;
 #[path = "../../../packages/operation-progress.rs"]
 mod operation_progress;
 #[path = "../../../packages/media-runtime.rs"]

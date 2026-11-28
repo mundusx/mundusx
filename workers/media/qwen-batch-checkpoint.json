@@ -1,0 +1,264 @@
+{
+  "repo": "Qwen/Qwen-Image",
+  "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+  "files": [
+    {
+      "type": "file",
+      "oid": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+      "size": 11343,
+      "path": "LICENSE"
+    },
+    {
+      "type": "file",
+      "oid": "602665a351bf4afe6aa02a8a7f52f26fd99b88f8",
+      "size": 443,
+      "path": "model_index.json"
+    },
+    {
+      "type": "file",
+      "oid": "637ac12d395c92a8dd54c87441e352c93c609dfc",
+      "size": 485,
+      "path": "scheduler/scheduler_config.json"
+    },
+    {
+      "type": "file",
+      "oid": "27d57dbd1b133179a359b6969f5d28d78e633910",
+      "size": 3217,
+      "path": "text_encoder/config.json"
+    },
+    {
+      "type": "file",
+      "oid": "fb9a91993c52bd7a752938452eaee2e73b23df4d",
+      "size": 244,
+      "path": "text_encoder/generation_config.json"
+    },
+    {
+      "type": "file",
+      "oid": "184b37ee89f2f2e1a3cfd32094f3a6b620abb892",
+      "size": 4968243304,
+      "lfs": {
+        "oid": "d725335e4ea2399be706469e4b8807716a8fa64bd03468252e9f7acf2415fee4",
+        "size": 4968243304,
+        "pointerSize": 135
+      },
+      "xetHash": "c78d2c57ae8a8ee17f9d138c868b4f6ddbd7148929b1fa136d39a7e2da3e7931",
+      "path": "text_encoder/model-00001-of-00004.safetensors"
+    },
+    {
+      "type": "file",
+      "oid": "39c7b109b36e503a584b9e6570ff44ee51f99eaa",
+      "size": 4991495816,
+      "lfs": {
+        "oid": "b1830db6908dcc76df3a71492acbcf2b8cac130114cf1f3c2d9edae8de8c6de3",
+        "size": 4991495816,
+        "pointerSize": 135
+      },
+      "xetHash": "6c31d79f9532deac15b2ad3ed526c85b9e64f0558bb734c3904cdf35de2b6b9c",
+      "path": "text_encoder/model-00002-of-00004.safetensors"
+    },
+    {
+      "type": "file",
+      "oid": "550aeb0dada74ffbd038b974d8558c45231a2349",
+      "size": 4932751040,
+      "lfs": {
+        "oid": "09c1807c6d00d7cab94f7db39d4c02ebb8537225ccde383861ac48db97945aa6",
+        "size": 4932751040,
+        "pointerSize": 135
+      },
+      "xetHash": "921cb6dab2ebfbdca6fe60d9392ae041be039e97f2ce8615c7cb831865ada5f3",
+      "path": "text_encoder/model-00003-of-00004.safetensors"
+    },
+    {
+      "type": "file",
+      "oid": "e4d8aef129d402105054573957c663123303830a",
+      "size": 1691924384,
+      "lfs": {
+        "oid": "5dd068336d14d45ffb43cef374d286cc6ba9d8741b028f90a7d040d847961f4a",
+        "size": 1691924384,
+        "pointerSize": 135
+      },
+      "xetHash": "b71365de560a501a28cab9fa046ff664e957b85ca7dd2724c51dadc9368549ed",
+      "path": "text_encoder/model-00004-of-00004.safetensors"
+    },
+    {
+      "type": "file",
+      "oid": "92b467639266f4aa72a9b5ab73dbdf5a1f936ee4",
+      "size": 57655,
+      "path": "text_encoder/model.safetensors.index.json"
+    },
+    {
+      "type": "file",
+      "oid": "482ced4679301bf287ebb310bdd1790eb4514232",
+      "size": 605,
+      "path": "tokenizer/added_tokens.json"
+    },
+    {
+      "type": "file",
+      "oid": "28028c056af412405debd878cdda0171e35fa5d1",
+      "size": 2427,
+      "path": "tokenizer/chat_template.jinja"
+    },
+    {
+      "type": "file",
+      "oid": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "size": 1671853,
+      "path": "tokenizer/merges.txt"
+    },
+    {
+      "type": "file",
+      "oid": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "size": 613,
+      "path": "tokenizer/special_tokens_map.json"
+    },
+    {
+      "type": "file",
+      "oid": "eaed590d62aaf0ba31e284b66ddcb18222f066c2",
+      "size": 4686,
+      "path": "tokenizer/tokenizer_config.json"
+    },
+    {
+      "type": "file",
+      "oid": "6bce3a0a3866c4791a74d83d78f6824c3af64ec3",
+      "size": 3383407,
+      "path": "tokenizer/vocab.json"
+    },
+    {
+      "type": "file",
+      "oid": "4bff1e57a145b5b55dbca14d39af45c9c1b7dab7",
+      "size": 371,
+      "path": "transformer/config.json"
+    },
+    {
+      "type": "file",
+      "oid": "cc813910afebd1005735725b0668f636e8ed8b94",
+      "size": 4989364312,
+      "lfs": {
+        "oid": "9f33a59093af3abcc2836d4cf4b7bd122c238ca70a26c70f34fdde64646b3bcd",
+        "size": 4989364312,
+        "pointerSize": 135
+      },
+      "xetHash": "4caf2f540d1330db9756dfc11b59c9da01ca1e4904780a9733c502ba98207ab4",
+      "path": "transformer/diffusion_pytorch_model-00001-of-00009.safetensors"
+    },
+    {
+      "type": "file",
+      "oid": "4ffb36fa83c9032a4e057582826b27ef239b6e3a",
+      "size": 4984214160,
+      "lfs": {
+        "oid": "49d580e85b932e15c226e68a9d5549629878d3a128da7662d28401956cee0238",
+        "size": 4984214160,
+        "pointerSize": 135
+      },
+      "xetHash": "906021850d84560cf5997322d70a6c089857e15211135bca959895ae18f4148e",
+      "path": "transformer/diffusion_pytorch_model-00002-of-00009.safetensors"
+    },
+    {
+      "type": "file",
+      "oid": "df2e3fec36d03c87cce27aa08885886bb4277729",
+      "size": 4946470000,
+      "lfs": {
+        "oid": "0d72f0cbd0d6c2bdc2e1e73e41ac143452fc9e4570d1362203498832302de69f",
+        "size": 4946470000,
+        "pointerSize": 135
+      },
+      "xetHash": "0f9fe7aa3d94fd1a72a32bfb9594cae90d6fdcb63f769082816323f2d484acd7",
+      "path": "transformer/diffusion_pytorch_model-00003-of-00009.safetensors"
+    },
+    {
+      "type": "file",
+      "oid": "b3ebb7862be6874ae6e1aaa780a0edd5942645a8",
+      "size": 4984213736,
+      "lfs": {
+        "oid": "ee87991bfa1bc8e7553034b07099151532524101ca1581c4f3a86292814e9f0d",
+        "size": 4984213736,
+        "pointerSize": 135
+      },
+      "xetHash": "6c7c6dd63f28097e1d55f45c6c2109b3ade66478658c6f6286b9dfb8fbe604fa",
+      "path": "transformer/diffusion_pytorch_model-00004-of-00009.safetensors"
+    },
+    {
+      "type": "file",
+      "oid": "328487dbef5749f6b0208cb3bfa50f62e8d63ae2",
+      "size": 4946471896,
+      "lfs": {
+        "oid": "83291a65be26fe688db4cf81383749831b623a6fcb1a71c851bafb55ddc0058d",
+        "size": 4946471896,
+        "pointerSize": 135
+      },
+      "xetHash": "d6aa5a731bc117185a239efe50402baf6c208660b61cdbb1d7d602fc0eacf587",
+      "path": "transformer/diffusion_pytorch_model-00005-of-00009.safetensors"
+    },
+    {
+      "type": "file",
+      "oid": "a4265649b2418cbe3c862fdb2ef305fa6111a985",
+      "size": 4946451560,
+      "lfs": {
+        "oid": "61e936a995e7f4ce08d44b9d6ffb56dc65dd61200288876ee2fda72da322583d",
+        "size": 4946451560,
+        "pointerSize": 135
+      },
+      "xetHash": "4f59bb9dfda1ecd4d7fbfc8cbbfcea2f9de577e4a4076634fb466af52668b7de",
+      "path": "transformer/diffusion_pytorch_model-00006-of-00009.safetensors"
+    },
+    {
+      "type": "file",
+      "oid": "e1d254ed80db4eb1af25aa5195c2cd6a048c469a",
+      "size": 4908690520,
+      "lfs": {
+        "oid": "854bc9e4a65c11c256f2fef31606a6407e9a425e8bde394db8be71416c515ead",
+        "size": 4908690520,
+        "pointerSize": 135
+      },
+      "xetHash": "2e542295c78da5edfb6bd5a1d380b3fec163b8c7c1839149c75694e065af2c48",
+      "path": "transformer/diffusion_pytorch_model-00007-of-00009.safetensors"
+    },
+    {
+      "type": "file",
+      "oid": "1b0744c6b5eab7db8de5c6859f9e8d2e948a6ee4",
+      "size": 4984232856,
+      "lfs": {
+        "oid": "caedc7cc2914ab113cfbb3684cf072350201182ae8de1a7308e419385987ae40",
+        "size": 4984232856,
+        "pointerSize": 135
+      },
+      "xetHash": "323605e3deeb518d0c277f1046ccb2ddcc0e1d3ccea262ab56d3815d5fc8e535",
+      "path": "transformer/diffusion_pytorch_model-00008-of-00009.safetensors"
+    },
+    {
+      "type": "file",
+      "oid": "fb77a2bb5745b87ae8e714b4c56be3bcac32b295",
+      "size": 1170918840,
+      "lfs": {
+        "oid": "ae0fef149890f61d54572baa1e806de97156c7ec5b7bbbbbbf27a2d87f33af61",
+        "size": 1170918840,
+        "pointerSize": 135
+      },
+      "xetHash": "70554b6bab28f6a445a01dec5e8ff112f66259904fb9c42b350297ce6c1580c9",
+      "path": "transformer/diffusion_pytorch_model-00009-of-00009.safetensors"
+    },
+    {
+      "type": "file",
+      "oid": "056fddcb79864327ada8808ab3b584b6f484355d",
+      "size": 198887,
+      "path": "transformer/diffusion_pytorch_model.safetensors.index.json"
+    },
+    {
+      "type": "file",
+      "oid": "91a8e175d85b57be6e0d8cdef1bec11e63836c57",
+      "size": 730,
+      "path": "vae/config.json"
+    },
+    {
+      "type": "file",
+      "oid": "5c203341583690b7e93ff899368ce1a7dce658a6",
+      "size": 253806966,
+      "lfs": {
+        "oid": "0c8bc8b758c649abef9ea407b95408389a3b2f610d0d10fcb054fe171d0a8344",
+        "size": 253806966,
+        "pointerSize": 134
+      },
+      "xetHash": "2f72ef35d72eed540c565009cccc4529fcec2a0027ef8e7121653c770c8c316b",
+      "path": "vae/diffusion_pytorch_model.safetensors"
+    }
+  ]
+}

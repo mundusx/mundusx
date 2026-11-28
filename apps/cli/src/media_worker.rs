@@ -1,3 +1,6 @@
+#[cfg(target_os="linux")]
+#[path = "media_parallel.rs"]
+mod parallel;
 use crate::{
     config::{self, Config},
     identity::{self, DeviceIdentity},
@@ -75,6 +78,7 @@ fn private_json(path: &std::path::Path, value: &Value) -> Result<(), String> {
     file.sync_all().map_err(|e| e.to_string())
 }
 fn execution_profile(job: &Value) -> Result<(bool, u64, String), String> {
+    if job["profile_id"]==crate::qwen_batch::ID {crate::qwen_batch::validate_job(job)?;return Ok((false,2,"verified-qwen-batch.json".into()));}
     let i2v = job["quote"]["operation"] == "image_to_video";
     let video = i2v || job["quote"]["operation"] == "text_to_video";
     let fast = job["profile_id"].as_str().is_some_and(|id| id.contains("-lightning-"));
@@ -300,6 +304,7 @@ fn execute_with(
     if artifact.parent() != Some(home.join("media/artifacts").as_path()) {
         return Err("Generated artifact is outside the worker output directory".into());
     }
+    complete["_server"]=server.into();
     complete["_local_cleanup"] =
         json!({"artifact_name": artifact.file_name().and_then(|name| name.to_str()), "sha256": result["sha256"]});
     if cfg.contribution.comfyui_url.is_none() {
@@ -408,6 +413,12 @@ fn occupy_media_slot(home: &Path) -> Result<fs::File, String> {
 }
 
 pub fn serve(server: String, once: bool) -> Result<(), String> {
+    #[cfg(target_os="linux")]
+    if !once {if let Ok(value)=std::env::var("OPENGPU_MEDIA_IMAGE_CONCURRENCY") {
+        let limit=value.parse::<usize>().map_err(|_|"Invalid media image concurrency")?;
+        return parallel::serve(server,limit);
+    }}
+
     if !(server.starts_with("https://") || server.starts_with("http://127.0.0.1:"))
         || server.contains('@')
         || server.contains('?')
@@ -864,4 +875,46 @@ mod tests {
         assert_eq!(fs::read_dir(home.join("media")).unwrap().count(), 0);
         fs::remove_dir_all(home).unwrap();
     }
+}
+
+fn configured_servers(primary: &str, secondary: Option<&str>) -> Result<Vec<String>, String> {
+    let mut servers = vec![primary.trim_end_matches('/').to_string()];
+    if let Some(secondary) = secondary {
+        // Explicit owner configuration; remote jobs cannot select another queue.
+        if secondary != "https://chat.mundusx.ai" {
+            return Err("Secondary media queue must be https://chat.mundusx.ai".into());
+        }
+        if !servers.iter().any(|s| s == secondary) { servers.push(secondary.into()); }
+    }
+    Ok(servers)
+}
+
+
+fn completion_origin<'a>(body: &'a Value, servers: &'a [String]) -> Result<&'a str, String> {
+    let origin = body["_server"].as_str().unwrap_or(&servers[0]);
+    if !servers.iter().any(|s| s == origin) {
+        return Err("Pending completion belongs to an unconfigured service; artifact preserved".into());
+    }
+    Ok(origin)
+}
+
+
+fn record_media_activity(home:&Path,record:&str,job:&Value,status:&str,duration:Option<u64>)->Result<(),String>{
+ fs::create_dir_all(home).map_err(|e|e.to_string())?;
+ let lock=fs::OpenOptions::new().read(true).write(true).create(true).truncate(false).open(home.join("desktop-jobs.lock")).map_err(|e|e.to_string())?;
+ lock.lock().map_err(|e|e.to_string())?;
+ let path=home.join("desktop-jobs.json");let mut rows:Vec<Value>=fs::read(&path).ok().filter(|b|b.len()<=256000).and_then(|b|serde_json::from_slice(&b).ok()).unwrap_or_default();
+ let started=rows.iter().find(|r|r["record_id"]==record).and_then(|r|r["started_at"].as_u64()).unwrap_or_else(now_seconds);
+ rows.retain(|r|r["record_id"]!=record);
+ rows.push(json!({"record_id":record,"job_id":job["job_id"],"model":job["quote"]["model"],"operation":"Generating image","status":status,"started_at":started,"updated_at":now_seconds(),"duration_ms":duration,"process_id":std::process::id()}));
+ while rows.len()>200 {let i=rows.iter().position(|r|r["status"]!="running").unwrap_or(0);rows.remove(i);}
+ atomic_value(&path,&json!(rows))
+}
+
+
+fn media_power_ready(home:&Path)->bool{
+ if !cfg!(target_os="macos")||std::env::var("OPENGPU_MEDIA_MANAGED").as_deref()!=Ok("true"){return true}
+ let Some(parent)=std::env::var("OPENGPU_MEDIA_PARENT_PID").ok().and_then(|v|v.parse::<u64>().ok()) else{return false};
+ let Some(v)=fs::read(home.join("power-state.json")).ok().and_then(|b|serde_json::from_slice::<Value>(&b).ok())else{return false};
+ v["pid"].as_u64()==Some(parent)&&v["updatedAt"].as_u64().is_some_and(|t|now_seconds().saturating_sub(t)<12)&&v["automaticPause"]==false&&v["recovering"]==false
 }
